@@ -4,4 +4,4 @@ Welcome to the Rubberduck wiki!
 * [Unit Testing](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing)
  * [Quick Start](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing#quickstart)
  * [Assert Class](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing#the-assert-class)
-* ToDo List
+* [ToDo List](https://github.com/retailcoder/Rubberduck/wiki/Todo-List)
