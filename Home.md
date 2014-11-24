@@ -2,6 +2,6 @@ Welcome to the Rubberduck wiki!
 
 * [Building/Installation](https://github.com/retailcoder/Rubberduck/wiki/Building-Installation)
 * [Unit Testing](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing)
- *[Quick Start](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing#quickstart)
- *[Assert Class](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing#the-assert-class)
+ * [Quick Start](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing#quickstart)
+ * [Assert Class](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing#the-assert-class)
 * ToDo List
