@@ -164,3 +164,13 @@ The number at the end of the generated method name depends on the number of test
 		</td>
 	</tr>
 </table>
+
+
+##Discovery
+
+Rubberduck will only attempt to find test methods in **standard code modules** (.bas) that have a `'@TestModule` marker comment.
+
+Test methods must be `Public`, parameterless procedures (`Sub`). Public parameterless procedures in a test module will only be considered as test methods with either:
+
+ - Method name starting with `Test`, like `TestMethod1`
+ - Signature is immediately preceded by a `'@TestMethod` marker comment; this allows for more flexibility in naming.
