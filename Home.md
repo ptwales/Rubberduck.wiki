@@ -6,3 +6,4 @@ Welcome to the Rubberduck wiki!
  * [Assert Class](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing#the-assert-class)
 * [ToDo List](https://github.com/retailcoder/Rubberduck/wiki/Todo-List)
 * [Code Explorer](https://github.com/retailcoder/Rubberduck/wiki/Code-Explorer)
+* [Code Overview](https://github.com/retailcoder/Rubberduck/wiki/Code-Overview)
