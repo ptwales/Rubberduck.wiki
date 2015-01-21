@@ -10,34 +10,21 @@ The search is not case sensitive, but spelling will obviously matter.
 
 The comment markers are configurable and stored in the `Rubberduck.config` file that is installed along with the add-in to the `C:\Users\Username\AppData\Roaming\Rubberduck\` directory.
 
-	﻿<?xml version="1.0" encoding="utf-8" ?> 
-	<Configuration>
-		<UserSettings>
-			<ToDoListSettings>
-				<ToDoMarkers>
-					<ToDoMarker Text="NOTE:" Priority="0" />
-					<ToDoMarker Text="TODO:" Priority="1" />
-					<ToDoMarker Text="BUG:" Priority="2" />
-				</ToDoMarkers>
-			</ToDoListSettings>
-		</UserSettings>
-	</Configuration>
+Todo Markers can be added, changed, or removed through the Settings Dialog by going to `Rubberduck >> Options`.
 
-To add new markers to look for, just add a new `ToDoMarker` entry. 
+![menu bar](http://i.stack.imgur.com/6lAvo.png)
 
-	<?xml version="1.0" encoding="utf-8" ?> 
-	<Configuration>
-		<UserSettings>
-			<ToDoListSettings>
-				<ToDoMarkers>
-					<ToDoMarker Text="NOTE:" Priority="0" />
-					<ToDoMarker Text="TODO:" Priority="1" />
-					<ToDoMarker Text="BUG:" Priority="2" />
-					<ToDoMarker Text="HACK:" Priority="1" />
-					<ToDoMarker Text="@todo" Priority="1" />
-				</ToDoMarkers>
-			</ToDoListSettings>
-		</UserSettings>
-	</Configuration>
+![Todo List Settings Dialog](http://i.stack.imgur.com/wyHbk.png)
 
-**Note:** While the case of the *Text* is unimportant, the case of the XML attributes matters. Anything other than `Text` and `Priority` will cause issues with parsing the comments.
+Advanced users may also directly modify the `rubberduck.config` file. 
+
+    <ToDoListSettings>
+      <ToDoMarkers>
+        <ToDoMarker Text="NOTE:" Priority="Low" />
+        <ToDoMarker Text="TODO:" Priority="Normal" />
+        <ToDoMarker Text="BUG:" Priority="High" />
+        <ToDoMarker Text="HACK:" Priority="Normal" />
+      </ToDoMarkers>
+    </ToDoListSettings>
+
+**Note:** While the case of the *Text* is unimportant, the case of the XML attributes matters. Anything other than `Text` and `Priority` will cause issues with parsing the comments. The only valid values for priority are `"Low"`, `"Normal"`, and "`High`". 
