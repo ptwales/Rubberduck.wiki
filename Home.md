@@ -7,3 +7,8 @@ Welcome to the Rubberduck wiki!
 * [ToDo List](https://github.com/retailcoder/Rubberduck/wiki/Todo-List)
 * [Code Explorer](https://github.com/retailcoder/Rubberduck/wiki/Code-Explorer)
 * [Code Inspections/Analysis](https://github.com/retailcoder/Rubberduck/wiki/Code-Inspections)
+ * [Implemented Inspections](https://github.com/retailcoder/Rubberduck/wiki/Code-Inspections#implemented-inspections)
+  * [Quality Issues](https://github.com/retailcoder/Rubberduck/wiki/Code-Inspections#code-quality-issues)
+  * [Maintainability/Readability Issues](https://github.com/retailcoder/Rubberduck/wiki/Code-Inspections#maintainabilityreadability-issues)
+ * [RoadMap](https://github.com/retailcoder/Rubberduck/wiki/Code-Inspections#roadmap)
+ * [Configuration](https://github.com/retailcoder/Rubberduck/wiki/Code-Inspections#configuration)
