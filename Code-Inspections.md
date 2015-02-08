@@ -38,6 +38,8 @@ If not specified, all arguments are passed `ByRef`. It's best practice to pass a
 
 This Inspection has a default severity of `Warning`.
 
+## Maintainability/Readability Issues
+
 ### Instruction Contains Multiple Declarations
 
 It's best practice to give each variable declaration its own line and `Dim` statement.
@@ -59,8 +61,6 @@ This helps avoid making the mistake of not declaring a type for each variable. F
 only `baz` is declared as `Long`. `foo` and `bar` are implicitly declared as `Variant`.
 
 This Inspection has a default severity of `Suggestion`.
-
-## Maintainability/Readability Issues
 
 ### Use of Obsolete `REM` Comment Syntax
 
