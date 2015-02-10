@@ -15,7 +15,7 @@ Labels in this repository are used like tags and meta-tags on Stack Exchange:
  - [`[help-wanted]`](https://github.com/retailcoder/Rubberduck/labels/help-wanted) - This tag indicates that we're dreaming of a pull request.
  - [`[status-declined]`](https://github.com/retailcoder/Rubberduck/labels/status-declined) - "Feature request" issues with this tag are not going to happen.
  - [`[status-deferred]`](https://github.com/retailcoder/Rubberduck/labels/status-deferred) - Issues with this tag will be shipped [*in 6 to 8 weeks*](http://meta.stackexchange.com/a/19514/197901).
- - [`[support]`](https://github.com/retailcoder/Rubberduck/labels/support) - Use this tag for issues asking for support using the Rubberduck add-in, or working with 
+ - [`[support]`](https://github.com/retailcoder/Rubberduck/labels/support) - Use this tag for issues asking for support using the Rubberduck add-in, or working with the code.
 
 ###Tags
 
