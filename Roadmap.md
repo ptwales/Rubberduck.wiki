@@ -1,3 +1,5 @@
+This is a list of major features to be implemented in the future.
+
 ##Code Inspections
 
 Using a tree structure representing the code, Rubberduck will be able to inspect VBA code and make suggestions on naming and code constructs being used, recommend refactorings and point out issues such as dead code, unused variables and members, etc.
