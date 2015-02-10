@@ -15,6 +15,18 @@ Rubberduck will provide features to integrate the VBA IDE with GitHub, automatic
 
 Use the [Source Control Integration](https://github.com/retailcoder/Rubberduck/labels/Source%20Control%20Integration) label.
 
+##Auto-Indenter
+
+Utilizing the code-tree, properly indent the code module. Add options to replace spaces with tabs and vice versa. 
+
+Use the [Indentation](https://github.com/retailcoder/Rubberduck/labels/Indentation) label.
+
+##Module & Procedure Attributes
+
+Rubberduck will make it easy to add a new *static class* to a project, make a property a class' *default member*, or just to supply a proper meta-description for procedures, without having to edit code files outside the VBE editor.
+
+Use the [Module & Procedure Attributes](https://github.com/retailcoder/Rubberduck/labels/Module%20%26%20Procedure%20Attributes) label.
+
 ##Export XML Documentation
 
 Add an option to parse all project, the current project, or a code module and export XML documentation of the VBA code. This will most likely use `'@Attributes` similar to the Unit Testing's `'@TestMethod` attributes, but this is yet to be determined.
@@ -27,3 +39,8 @@ On a key shortcut, pop up an intellisense like menu for inserting user defined s
 
 Use the [Code Snippets](https://github.com/retailcoder/Rubberduck/labels/Code%20Snippets) label.
 
+##Post On Code Review
+
+This feature helps writing a new [Code Review](http://www.codereview.stackexchange.com) question, to get [parts of] a project peer reviewed.
+
+Use the [Code Review Integration](https://github.com/retailcoder/Rubberduck/labels/Code%20Review%20Integration) label.
