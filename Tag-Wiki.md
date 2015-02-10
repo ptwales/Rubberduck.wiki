@@ -1,4 +1,4 @@
-Labels in this repository are used like tags and meta-tags on Stack Exchange:
+[Labels](https://github.com/retailcoder/Rubberduck/labels) in this repository are used like tags and meta-tags on Stack Exchange:
 
  - `#DDDDDD` (silver) tags relate to features.
  - `#FEFEFE` (off-white) and `#E11D21` (red) tags serve the same purpose as on Meta SE sites.
