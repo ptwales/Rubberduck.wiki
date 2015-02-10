@@ -1,5 +1,6 @@
 Welcome to the Rubberduck wiki!
 
+* [Tag Wiki](https://github.com/retailcoder/Rubberduck/wiki/Tag-Wiki)
 * [Building & Installation](https://github.com/retailcoder/Rubberduck/wiki/Building-&-Installation)
 * [Unit Testing](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing)
  * [Quick Start](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing#quickstart)
