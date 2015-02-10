@@ -13,7 +13,7 @@
  - [`[enhancement]`](https://github.com/retailcoder/Rubberduck/labels/enhancement) - Use this tag to request enhancements to existing features.
  - [`[feature-request]`](https://github.com/retailcoder/Rubberduck/labels/feature-request) - Use this tag to indicate that you're requesting a new feature.
  - [`[help-wanted]`](https://github.com/retailcoder/Rubberduck/labels/help-wanted) - This tag indicates that we're dreaming of a pull request.
- - [`[status-declined]`](https://github.com/retailcoder/Rubberduck/labels/status-declined) - "Feature request" issues with this tag are not going to happen. For [`[bug]`](https://github.com/retailcoder/Rubberduck/labels/bug) issues, this means "won't fix" :)
+ - [`[status-declined]`](https://github.com/retailcoder/Rubberduck/labels/status-declined) - "Feature request" issues with this tag are not going to happen. For "Bug" issues, this means "won't fix" :)
  - [`[status-deferred]`](https://github.com/retailcoder/Rubberduck/labels/status-deferred) - Issues with this tag will be shipped [*in 6 to 8 weeks*](http://meta.stackexchange.com/a/19514/197901).
  - [`[support]`](https://github.com/retailcoder/Rubberduck/labels/support) - Use this tag for issues asking for support using the Rubberduck add-in, or working with the code.
 
