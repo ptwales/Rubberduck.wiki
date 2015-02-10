@@ -7,7 +7,7 @@
 
 ###Meta-Tags
 
- - [`[bug]`](https://github.com/retailcoder/Rubberduck/labels/bug) - We have no bugs. Use this tag to indicate you've found an *undesirable feature with side-effects*.
+ - [`[bug]`](https://github.com/retailcoder/Rubberduck/labels/bug) - We have no bugs. Use this tag to indicate you've found an *undocumented feature with side-effects*.
  - [`[discussion]`](https://github.com/retailcoder/Rubberduck/labels/discussion) - Use this tag when you need a rubberduck to talk to.
  - [`[duplicate]`](https://github.com/retailcoder/Rubberduck/labels/duplicate) - We'll use this tag to identify dupes.
  - [`[enhancement]`](https://github.com/retailcoder/Rubberduck/labels/enhancement) - Use this tag to request enhancements to existing features.
