@@ -70,7 +70,7 @@ This Inspection has a default severity of `Suggestion`.
 
 # Roadmap
 
-For a roadmap of Code Inspections to be implemented in the future, please see the [Open Issues in the Code Inspections Milestone](https://github.com/retailcoder/Rubberduck/milestones/Code%20Inspections). If you think of something you'd like to see added to the list of Code Inspections, please [Submit your feature request as an issue](https://github.com/retailcoder/Rubberduck/issues/new).
+For a roadmap of Code Inspections to be implemented in the future, please see the [Open Issues with the Code Inspections label](https://github.com/retailcoder/Rubberduck/labels/code-inspections). If you think of something you'd like to see added to the list of Code Inspections, please [Submit your feature request as an issue](https://github.com/retailcoder/Rubberduck/issues/new).
 
 # Configuration
 
