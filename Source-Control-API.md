@@ -47,11 +47,14 @@ Example usage of the API:
 #Classes
 
 ##SourceControlClassFactory
+
+Exposes the ability to create new instances of classes in the API.
+
 ###Methods
 
 **CreateGitProvider**
 
-Returns a new GitProvider of type [`ISourceControlProvider`][iscp]
+Returns a new GitProvider of type [`ISourceControlProvider`][provider]
 
 Params:
  - [`VBProject project`][vbproject]
@@ -60,7 +63,7 @@ Params:
  - `[Optional] string passWord`
 
 Remarks:
-If supplying a username and password, a [`Repository`]() object must also be supplied. Failure to do so results in an `ArgumentNullException`. If supplied a username without a password, the username is ignored.
+If supplying a username and password, a [`Repository`][repo] object must also be supplied. Failure to do so results in an `ArgumentNullException`. If supplied a username without a password, the username is ignored.
 
 Example:
 
@@ -102,15 +105,40 @@ Example:
 ---
 
 ##ISourceControlProvider
+
+The bread and butter. This exposes all of the functionality of implemented providers to your VBA Project. Implementations of this interface take care of importing/exporting code to/from the VBA Project to/from the local repository. New instances of providers are created via the [`SourceControlClassFactory`][factory].
+
 ###Members
+**CurrentRepository**
+**CurrentBranch**
+**Branches**
+
 ###Methods
+**Clone**
+**Init**
+**InitVBAProject**
+**Push**
+**Fetch**
+**Pull**
+**Commit**
+**Merge**
+**Checkout**
+**CreateBranch**
+**Undo**
+**Revert**
+**AddFile**
+**RemoveFile**
+**Status**
+
 
 ##Repository
+###Members
 
 ##FileStatusEntry
 
 #Enums
 
 [vbproject]:https://msdn.microsoft.com/en-us/library/office/gg264191.aspx
-[iscp]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#isourcecontrolprovider
+[provider]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#isourcecontrolprovider
 [repo]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#repository
+[factory]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#sourcecontrolclassfactory
