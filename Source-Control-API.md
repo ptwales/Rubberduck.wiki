@@ -50,7 +50,6 @@ Example usage of the API:
 ###Methods
 
 **CreateGitProvider**
-
 Returns a new GitProvider of type [`ISourceControlProvider`]()
 
 Params:
@@ -60,7 +59,41 @@ Params:
  - `[Optional] string passWord`
 
 Remarks:
-If supplying a username and password, a [Repository]() object must also be supplied. Failure to do so results in a runtime error.
+If supplying a username and password, a [`Repository`]() object must also be supplied. Failure to do so results in an `ArgumentNullException`. If supplied a username without a password, the username is ignored.
+
+Example:
+
+    Dim factory As New Rubberduck.SourceControlClassFactory
+    Dim git as New ISourceControlProvider
+
+    ' these are valid
+    Set git = factory.CreateGitProvider(wb.VBProject)
+    Set git = factory.CreateGitProvider(wb.VBProject, repo)
+    Set git = factory.CreateGitProvider(wb.VBProject, repo, "username", "password")
+
+    ' this will result in a runtime error
+    Set git = factory.CreateGitProvider(wb.Project, userName:="username", passWord:="password)
+   
+    ' this will work, but `userName` will be ignored
+    Set git = factory.CreateGitProvider(wb.Project, repo, "username")
+
+
+**CreateRepository**
+Returns a new [`Repository`]() of type `IRepository`.
+
+Params:
+ - `string name`: Repository name. Should correspond to the `VBProject.Name`.
+ - `string localDirectory`: Path to the location of the local repository. Ex: `"C:\Path\to\repository\"
+ - `string remotePathOrUrl`
+   * Url or file path to the remote repository. 
+     - `"https://github.com/username/repository.git"`
+     - `"C:\Path\to\remote\repository\"
+     - `"\\server\share\path\to\remote\repository\`"
+
+Remarks:
+
+Example:
+
 
 ##ISourceControlProvider
 ###Members
