@@ -84,6 +84,7 @@ Example:
 ---
 
 **CreateRepository**
+
 Returns a new [`Repository`][repo] of type `IRepository`.
 
 Params:
