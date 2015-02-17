@@ -50,10 +50,11 @@ Example usage of the API:
 ###Methods
 
 **CreateGitProvider**
-Returns a new GitProvider of type [`ISourceControlProvider`]()
+
+Returns a new GitProvider of type [`ISourceControlProvider`][iscp]
 
 Params:
- - `VBProject project`
+ - [`VBProject project`][vbproject]
  - `[Optional] IRepository repository`
  - `[Optional] string userName`
  - `[Optional] string passWord`
@@ -77,9 +78,10 @@ Example:
     ' this will work, but `userName` will be ignored
     Set git = factory.CreateGitProvider(wb.Project, repo, "username")
 
+---
 
 **CreateRepository**
-Returns a new [`Repository`]() of type `IRepository`.
+Returns a new [`Repository`][repo] of type `IRepository`.
 
 Params:
  - `string name`: Repository name. Should correspond to the `VBProject.Name`.
@@ -95,6 +97,9 @@ Remarks:
 
 Example:
 
+    Set repo = factory.CreateRepository("SourceControlTest", "C:\Path\to\local\repository\SourceControlTest", "https://github.com/ckuhn203/SourceControlTest.git")
+
+---
 
 ##ISourceControlProvider
 ###Members
@@ -105,3 +110,7 @@ Example:
 ##FileStatusEntry
 
 #Enums
+
+[vbproject]:https://msdn.microsoft.com/en-us/library/office/gg264191.aspx
+[iscp]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#isourcecontrolprovider
+[repo]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#repository
