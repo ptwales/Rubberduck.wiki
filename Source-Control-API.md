@@ -144,6 +144,10 @@ Example:
 
 Clones a remote repository to the local file system.
 
+Returns:
+
+  A new [IRepository][repo] object.
+
 Params:
  - `string remotePathOrUrl` 
    * Url or file path to the remote repository. 
@@ -164,7 +168,48 @@ The `CurrentRepository` and `VBProject` have no affect on the results of this me
 
 **Init**
 
+Creates and returns a new repository in/from the given directory.
+
+Params:
+ - `string directory`: File path where the repository will be initialized.
+ - `[Optional] bool bare`: Specifies whether or not to create a [bare](http://www.saintsjd.com/2011/01/what-is-a-bare-git-repository/) directory. Defaults to false.
+
 **InitVBAProject**
+
+Creates a new repository and sets the `CurrentRepository` property from the [`VBProject`][vbproject] passed to the `ISourceControlProvider` upon creation.
+
+Returns:
+
+   A new [`IRepository`][repo] object.
+
+Params:
+ - `string directory`: File path where the repository will be initialized.
+
+Remarks:
+ - Copies all of the code from the `VBProject` into the destination directory and then initializes a new non-bare repository.
+
+Example:
+
+    'initialize a new repo from an existing VBA Project in an existing workbook
+
+    Dim factory As New Rubberduck.SourceControlClassFactory
+    Dim repo As Rubberduck.IRepository
+    Dim git As ISourceControlProvider
+
+    Dim xl As New Excel.Application
+    xl.Visible = true
+    Dim wb As Excel.Workbook
+
+    Set wb = xl.Workbooks.Open("C:\Path\to\workbook.xlsm")
+    set git = factory.CreateGitProvider(wb.VBProject)
+
+    Dim repo As IRepository
+    Set repo = git.InitVBAProject("C:\path\to\new\repository\")
+   
+    'reinitialize provider and continue working with it...
+    Set git = factory.CreateGitProvider(wb.VBProject, repo)
+
+    '...
 
 **Push**
 
