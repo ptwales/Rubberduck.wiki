@@ -48,23 +48,19 @@ Example usage of the API:
 
 ##SourceControlClassFactory
 ###Methods
-<table>
-    <tr>
-	<th>Name</th>
-	<th>Returns</th>
-        <th>Remarks</th>
-    </tr>
-    <tr>
-        <td>CreateGitProvider</td>
-        <td>A new GitProvider of type ISourceControlProvider.</td>
-        <td>Repository must be supplied if also passing user credentials.</td>
-    </tr>
-    <tr>
-        <th colspan = "3">Signature</th>
-    </tr>
-    <tr>
-        <td colspan = "3">CreateGitProvider(VBProject project, [Optional] IRepository repository, [Optional] string userName, [Optional] string passWord)</td>
-</table>
+
+**CreateGitProvider**
+
+Returns a new GitProvider of type [`ISourceControlProvider`]()
+
+Params:
+ - `VBProject project`
+ - `[Optional] IRepository repository`
+ - `[Optional] string userName`
+ - `[Optional] string passWord`
+
+Remarks:
+If supplying a username and password, a [Repository]() object must also be supplied. Failure to do so results in a runtime error.
 
 ##ISourceControlProvider
 ###Members
