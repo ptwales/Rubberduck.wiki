@@ -83,11 +83,12 @@ Returns a new [`Repository`]() of type `IRepository`.
 
 Params:
  - `string name`: Repository name. Should correspond to the `VBProject.Name`.
- - `string localDirectory`: Path to the location of the local repository. Ex: `"C:\Path\to\repository\"
+ - `string localDirectory`: Path to the location of the local repository.
+   * `"C:\Path\to\repository\"
  - `string remotePathOrUrl`
    * Url or file path to the remote repository. 
      - `"https://github.com/username/repository.git"`
-     - `"C:\Path\to\remote\repository\"
+     - `"C:\Path\to\remote\repository\"`
      - `"\\server\share\path\to\remote\repository\`"
 
 Remarks:
