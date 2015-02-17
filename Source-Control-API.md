@@ -206,7 +206,7 @@ Example:
     Dim repo As IRepository
     Set repo = git.InitVBAProject("C:\path\to\new\repository\")
    
-    'reinitialize provider and continue working with it...
+    're-initialize provider and continue working with newly created repo
     Set git = factory.CreateGitProvider(wb.VBProject, repo)
 
     '...
