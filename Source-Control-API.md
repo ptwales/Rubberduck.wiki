@@ -89,8 +89,10 @@ Returns a new [`Repository`][repo] of type `IRepository`.
 
 Params:
  - `string name`: Repository name. Should correspond to the `VBProject.Name`.
+
  - `string localDirectory`: Path to the location of the local repository.
    * `"C:\Path\to\repository\"
+
  - `string remotePathOrUrl`
    * Url or file path to the remote repository. 
      - `"https://github.com/username/repository.git"`
@@ -110,29 +112,86 @@ Example:
 The bread and butter. This exposes all of the functionality of implemented providers to your VBA Project. Implementations of this interface take care of importing/exporting code to/from the VBA Project to/from the local repository. New instances of providers are created via the [`SourceControlClassFactory`][factory].
 
 ###Members
+
 **CurrentRepository**
+
+The [`Repository`][repo] object representing the repository currently being worked with.
+
+---
+
 **CurrentBranch**
+
+The name of the current branch. 
+
+---
+
 **Branches**
 
+Collection of the names all local branches.
+
+Example:
+
+    dim branch as variant
+    For Each branch In git.Branches
+        Debug.Print branch
+    Next
+
+---
+
 ###Methods
+
 **Clone**
+
+Clones a remote repository to the local file system.
+
+Params:
+ - `string remotePathOrUrl` 
+   * Url or file path to the remote repository. 
+     - `"https://github.com/username/repository.git"`
+     - `"C:\Path\to\remote\repository\"`
+     - `"\\server\share\path\to\remote\repository\`"
+
+ - `string workingDirectory`: File path to the directory where the repo should be cloned to.
+
+Remarks:
+
+The `CurrentRepository` and `VBProject` have no affect on the results of this method. It is semantically equivalent to calling 
+
+    $ cd C:\path\to\new\repo
+    $ git Clone https://github.com/username/repository.git
+
+---
+
 **Init**
+
 **InitVBAProject**
+
 **Push**
+
 **Fetch**
+
 **Pull**
+
 **Commit**
+
 **Merge**
+
 **Checkout**
+
 **CreateBranch**
+
 **Undo**
+
 **Revert**
+
 **AddFile**
+
 **RemoveFile**
+
 **Status**
 
-
 ##Repository
+
 ###Members
 
 ##FileStatusEntry
