@@ -538,6 +538,12 @@ Example:
 [repo-remotelocation]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#remotelocation
 
 [filestat]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#filestatusentry
+[filestat-members]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#members-2
+[filestat-filepath]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#filepath
+[filestat-filestatus]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#filestatus
+
+[filestatus]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#filestatus-1
+[filestatus-values]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#values
 
 [vbproject]:https://msdn.microsoft.com/en-us/library/office/gg264191.aspx
 [bitwise-and]:https://msdn.microsoft.com/en-us/library/office/gg251591.aspx
