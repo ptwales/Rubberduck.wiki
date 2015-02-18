@@ -1,6 +1,6 @@
 #Overview
 
-The source control library not only gives you the ability to interact with Git repositories by cloning, branching, committing, pushing, etc., but also takes care of the ugly business of getting your code modules into and out of your VBA Project for you. 
+The source control library not only gives you the ability to interact with Git repositories by cloning, branching, committing, pushing, etc., but also takes care of the ugly business of getting your code modules into and out of your VBA Project for you. The concept of this library is not to provide full source control functionality, but an easy way to expose your VBA Projects to basic source control functionality.
 
 *It is recommended that you not pass the Active VBProject to the SourceControlProvider.* It becomes a race condition of sorts where you're actively modifying the very code that is currently executing. 
 
@@ -176,6 +176,8 @@ Creates and returns a new repository in/from the given directory.
  - `string directory`: File path where the repository will be initialized.
  - `[Optional] bool bare`: Specifies whether or not to create a [bare](http://www.saintsjd.com/2011/01/what-is-a-bare-git-repository/) directory. Defaults to false.
 
+---
+
 ###InitVBAProject
 
 Creates a new repository and sets the `CurrentRepository` property from the [`VBProject`][vbproject] passed to the `ISourceControlProvider` upon creation.
@@ -216,13 +218,50 @@ Creates a new repository and sets the `CurrentRepository` property from the [`VB
 
     '...
 
+---
+
 ###Push
+
+Pushes local commits on the `CurrentBranch` to the equivalent branch of the tracking remote.
+
+Equivalent to 
+
+    $ git push origin branchName
+
+Where `branchName` is the current branch.
+
+---
 
 ###Fetch
 
+Fetches the specified remote for tracking. 
+
+**Params:**
+  - `[Optional] string remoteName`
+
+**Remarks:**
+  - If `remoteName` is not supplied, `Fetch` default to the `"origin"` remote.
+
+---
+
 ###Pull
 
+Performs a `$ git pull` operation, then refreshes the code files in the IDE from the local repository.
+
+---
+
 ###Commit
+
+Refreshes the local repository with the code files from the IDE, stages all modified files, and then commits to the local repository.
+
+**Params:**
+ - `string message`: The commit message.
+
+**Remarks:**
+
+Semantically equivalent to calling `git status`, staging each modified file with `git stage C:\path\to\file.txt`, and then committing with `git commit -m "some message"`.
+
+---
 
 ###Merge
 
