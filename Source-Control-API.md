@@ -610,7 +610,7 @@ This enumeration is from the [Lib2GitSharp][lib2gitsharp-filestatus] project and
 [provider-removefile]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#removefile
 [provider-status]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#status
 
-[repo]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#repository
+[repo]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#irepository
 [repo-members]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#members-1
 [repo-name]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#name
 [repo-locallocation]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#locallocation
