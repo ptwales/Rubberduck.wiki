@@ -1,3 +1,16 @@
+- [Overview][overview]
+- [Example Usage][example]
+- Classes
+  * [SourceControlClassFactory][factory]
+    - [Methods][factory-methods]
+      * [CreateGitProvider][factory-creategitprovider]
+      * [CreateRepository][factory-createRepository]
+  * [ISourceControlProvider][provider]
+    - [Members][provider-members]
+      * [CurrentRepository][provider-currentrepository]
+      * [CurrentBranch][provider-currentbranch]
+      * [Branches][provider-branches]
+
 #Overview
 
 The source control library not only gives you the ability to interact with Git repositories by cloning, branching, committing, pushing, etc., but also takes care of the ugly business of getting your code modules into and out of your VBA Project for you. The concept of this library is not to provide full source control functionality, but an easy way to expose your VBA Projects to basic source control functionality.
@@ -396,8 +409,39 @@ Returns a collection of [`FileStatusEntries`][filestat] representing the current
 
 
 
-[vbproject]:https://msdn.microsoft.com/en-us/library/office/gg264191.aspx
-[provider]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#isourcecontrolprovider
-[repo]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#repository
+[overview]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#overview
+[example]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#example-usage
+
 [factory]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#sourcecontrolclassfactory
+[factory-methods]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#methods
+[factory-creategitprovider]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#creategitprovider
+[factory-createRepository]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#createrepository
+
+[provider]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#isourcecontrolprovider
+[provider-members]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#members
+[provider-currentrepository]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#currentrepository
+[provider-currentbranch]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#currentbranch
+[provider-branches]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#branches
+[provider-methods]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#methods-1
+[provider-clone]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#clone
+[provider-init]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#init
+[provider-initvbaproject]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#initvbaproject
+[provider-push]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#push
+[provider-fetch]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#fetch
+[provider-pull]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#pull
+[provider-commit]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#commit
+[provider-merge]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#merge
+[provider-checkout]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#checkout
+[provider-createbranch]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#createbranch
+[provider-undo]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#undo
+[provider-revert]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#revert
+[provider-addfile]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#addfile
+[provider-removefile]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#removefile
+[provider-status]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#status
+
+[repo]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#repository
+[repo-members]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#members-1
+
 [filestat]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#filestatusentry
+
+[vbproject]:https://msdn.microsoft.com/en-us/library/office/gg264191.aspx
