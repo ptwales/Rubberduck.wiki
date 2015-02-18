@@ -6,7 +6,7 @@ The source control library not only gives you the ability to interact with Git r
 
 **The API is a beta at this point and still subject to change.**
 
-Example usage of the API:
+#Example Usage
 
     Dim factory As New Rubberduck.SourceControlClassFactory
     Dim repo As Rubberduck.IRepository
@@ -44,28 +44,28 @@ Example usage of the API:
     ' Revert the last commit, throwing away the changes we just made.
     git.Revert
 
-#Classes
-
-##SourceControlClassFactory
+#SourceControlClassFactory
 
 Exposes the ability to create new instances of classes in the API.
 
-###Methods
+##Methods
 
-**CreateGitProvider**
+###CreateGitProvider
 
-Returns a new GitProvider of type [`ISourceControlProvider`][provider]
+**Returns:**
 
-Params:
+A new GitProvider of type [`ISourceControlProvider`][provider].
+
+**Params:**
  - [`VBProject project`][vbproject]
- - `[Optional] IRepository repository`
+ - `[Optional] [IRepository][repo] repository`
  - `[Optional] string userName`
  - `[Optional] string passWord`
 
-Remarks:
+**Remarks:**
 If supplying a username and password, a [`Repository`][repo] object must also be supplied. Failure to do so results in an `ArgumentNullException`. If supplied a username without a password, the username is ignored.
 
-Example:
+**Example:**
 
     Dim factory As New Rubberduck.SourceControlClassFactory
     Dim git as New ISourceControlProvider
@@ -83,11 +83,13 @@ Example:
 
 ---
 
-**CreateRepository**
+###CreateRepository
 
-Returns a new [`Repository`][repo] of type `IRepository`.
+Returns:
 
-Params:
+A new [`Repository`][repo] of type `IRepository`.
+
+**Params:**
  - `string name`: Repository name. Should correspond to the `VBProject.Name`.
 
  - `string localDirectory`: Path to the location of the local repository.
@@ -99,37 +101,37 @@ Params:
      - `"C:\Path\to\remote\repository\"`
      - `"\\server\share\path\to\remote\repository\`"
 
-Remarks:
+**Remarks:**
 
-Example:
+**Example:**
 
     Set repo = factory.CreateRepository("SourceControlTest", "C:\Path\to\local\repository\SourceControlTest", "https://github.com/ckuhn203/SourceControlTest.git")
 
 ---
 
-##ISourceControlProvider
+#ISourceControlProvider
 
 The bread and butter. This exposes all of the functionality of implemented providers to your VBA Project. Implementations of this interface take care of importing/exporting code to/from the VBA Project to/from the local repository. New instances of providers are created via the [`SourceControlClassFactory`][factory].
 
-###Members
+##Members
 
-**CurrentRepository**
+###CurrentRepository
 
 The [`Repository`][repo] object representing the repository currently being worked with.
 
 ---
 
-**CurrentBranch**
+###CurrentBranch
 
 The name of the current branch. 
 
 ---
 
-**Branches**
+###Branches
 
 Collection of the names all local branches.
 
-Example:
+**Example:**
 
     dim branch as variant
     For Each branch In git.Branches
@@ -138,17 +140,17 @@ Example:
 
 ---
 
-###Methods
+##Methods
 
-**Clone**
+###Clone
 
 Clones a remote repository to the local file system.
 
-Returns:
+**Returns:**
 
   A new [IRepository][repo] object.
 
-Params:
+**Params:**
  - `string remotePathOrUrl` 
    * Url or file path to the remote repository. 
      - `"https://github.com/username/repository.git"`
@@ -157,7 +159,7 @@ Params:
 
  - `string workingDirectory`: File path to the directory where the repo should be cloned to.
 
-Remarks:
+**Remarks:**
 
 The `CurrentRepository` and `VBProject` have no affect on the results of this method. It is semantically equivalent to calling 
 
@@ -166,29 +168,29 @@ The `CurrentRepository` and `VBProject` have no affect on the results of this me
 
 ---
 
-**Init**
+###Init
 
 Creates and returns a new repository in/from the given directory.
 
-Params:
+**Params:**
  - `string directory`: File path where the repository will be initialized.
  - `[Optional] bool bare`: Specifies whether or not to create a [bare](http://www.saintsjd.com/2011/01/what-is-a-bare-git-repository/) directory. Defaults to false.
 
-**InitVBAProject**
+###InitVBAProject
 
 Creates a new repository and sets the `CurrentRepository` property from the [`VBProject`][vbproject] passed to the `ISourceControlProvider` upon creation.
 
-Returns:
+**Returns:**
 
    A new [`IRepository`][repo] object.
 
-Params:
+**Params:**
  - `string directory`: File path where the repository will be initialized.
 
-Remarks:
+**Remarks:**
  - Copies all of the code from the `VBProject` into the destination directory and then initializes a new non-bare repository.
 
-Example:
+**Example:**
 
     'initialize a new repo from an existing VBA Project in an existing workbook
 
@@ -206,42 +208,45 @@ Example:
     Dim repo As IRepository
     Set repo = git.InitVBAProject("C:\path\to\new\repository\")
    
-    're-initialize provider and continue working with newly created repo
-    Set git = factory.CreateGitProvider(wb.VBProject, repo)
+    ' IntiVBAProject also initializes the SourceControlProvider's repository.
+    Debug.Print repo.LocalLocation
+    Debug.Print git.CurrentRepository.LocalLocation
+
+    ' so now we can work with the repo as if we passed it a IRepository object to begin with
 
     '...
 
-**Push**
+###Push
 
-**Fetch**
+###Fetch
 
-**Pull**
+###Pull
 
-**Commit**
+###Commit
 
-**Merge**
+###Merge
 
-**Checkout**
+###Checkout
 
-**CreateBranch**
+###CreateBranch
 
-**Undo**
+###Undo
 
-**Revert**
+###Revert
 
-**AddFile**
+###AddFile
 
-**RemoveFile**
+###RemoveFile
 
-**Status**
+###Status
 
-##Repository
+#Repository
 
-###Members
+##Members
 
-##FileStatusEntry
+#FileStatusEntry
 
-#Enums
+
 
 [vbproject]:https://msdn.microsoft.com/en-us/library/office/gg264191.aspx
 [provider]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#isourcecontrolprovider
