@@ -72,7 +72,7 @@ A new GitProvider of type [`ISourceControlProvider`][provider].
 
 **Params:**
  - [`VBProject project`][vbproject]
- - `[Optional] [IRepository][repo] repository`
+ - [`[Optional] [IRepository] repository`][repo]
  - `[Optional] string userName`
  - `[Optional] string passWord`
 
