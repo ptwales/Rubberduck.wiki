@@ -427,7 +427,7 @@ Returns a collection of [`FileStatusEntries`][filestat] representing the current
 
 ---
 
-#Repository
+#IRepository
 
 A structure representing some basic, but necessary, information about a repository.
 
