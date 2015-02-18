@@ -265,9 +265,46 @@ Semantically equivalent to calling `git status`, staging each modified file with
 
 ###Merge
 
+Checks out the destination branch then attempts to merges the source branch *into* the destination branch. Finally, refreshes the IDE with the resulting files in the local repository.
+
+**Params:**
+ - `string sourceBranch`
+ - `string destinationBranch`
+
+**Remarks:**
+ - If the merge results in a conflict, the merge is aborted with `git reset --hard HEAD~1` semantics. Uncommitted changes will be lost.
+
+---
+
 ###Checkout
 
+Checks out the specified branch from the local repository and refreshes the IDE.
+
+**Params:**
+ - `string branch`: Name of the branch to be checked out.
+
+---
+
 ###CreateBranch
+
+Creates a new branch as a copy of the current branch.
+
+**Params:**
+ - `string branch`: Name of the new branch.
+
+**Example:** 
+
+Assume a repository with two branches, `master` and `dev` where the current branch is `dev` and we want to create a new branch `test` based off of `master`.
+
+    Debug.Print git.CurrentBranch ' => dev
+
+    ' first check out the branch we want to copy
+    git.Checkout "master"
+
+    ' then create the new branch
+    git.CreateBranch "test"
+
+---
 
 ###Undo
 
