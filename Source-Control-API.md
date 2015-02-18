@@ -28,7 +28,16 @@
       * [Status][provider-status]
   * [IRepository][repo]
     - [Members][repo-members]
+      * [Name][repo-name]
+      * [LocalLocation][repo-locallocation]
+      * [RemoteLocation][repo-remotelocation]
   * [FileStatusEntry][filestat]
+    - [Members][filestat-members]
+      * [FilePath][filestat-filepath]
+      * [FileStatus][filestat-filestatus]
+- Enums
+  * [FileStatus][filestatus]
+    - [Values][filestatus-values]
 
 #Overview
 
@@ -422,8 +431,35 @@ Returns a collection of [`FileStatusEntries`][filestat] representing the current
 
 #Repository
 
+A structure representing some basic, but necessary, information about a repository.
+
 ##Members
 
+###Name
+
+The name of the repository. **Default property**
+
+---
+
+###LocalLocation
+
+File path to the location of the local repository. i.e.
+
+    C:\path\to\local\repository\repoName\
+
+---
+
+###RemoteLocation
+
+File path or Url of the remote repository. 
+
+**Examples:**
+
+- `"https://github.com/username/repository.git"`
+- `"C:\Path\to\remote\repository\"`
+- `"\\server\share\path\to\remote\repository\`"
+
+---
 #FileStatusEntry
 
 
