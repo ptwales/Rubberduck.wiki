@@ -400,4 +400,4 @@ Returns a collection of [`FileStatusEntries`][filestat] representing the current
 [provider]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#isourcecontrolprovider
 [repo]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#repository
 [factory]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#sourcecontrolclassfactory
-[filestat]:
+[filestat]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#filestatusentry
