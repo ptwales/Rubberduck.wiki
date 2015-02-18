@@ -34,7 +34,8 @@ The source control library not only gives you the ability to interact with Git r
     ' add any new files to tracking
     Dim fileStat As Rubberduck.FileStatusEntry
     For Each fileStat In git.Status
-        If fileStat.Status = Rubberduck.FileStatus.Added Then
+        ' fileStat.Status is a bitwise enumeration, so we use bitwise AND to test for equality here
+        If fileStat.Status And Rubberduck.FileStatus.Added Then
             git.AddFile fileStat.FilePath
         End If
     Next
@@ -93,7 +94,7 @@ A new [`Repository`][repo] of type `IRepository`.
  - `string name`: Repository name. Should correspond to the `VBProject.Name`.
 
  - `string localDirectory`: Path to the location of the local repository.
-   * `"C:\Path\to\repository\"
+   * `"C:\Path\to\repository\"`
 
  - `string remotePathOrUrl`
    * Url or file path to the remote repository. 
@@ -308,13 +309,84 @@ Assume a repository with two branches, `master` and `dev` where the current bran
 
 ###Undo
 
+Undoes all uncommitted changes to the specified file and refreshes the IDE.
+
+**Params:**
+ - `string filePath`: Full file path to the file to undo.
+
+**Example:**
+
+    ' undoes all changes made to modified files
+    Dim fileStat As Rubberduck.FileStatusEntry
+    For Each fileStat In git.Status
+        If fileStat.Status And Rubberduck.FileStatus.Modified Then
+            git.Undo fileStat.FilePath
+        End If
+    Next
+
+---
+
 ###Revert
+
+Creates a new commit reverting the last commit.
+
+**Remarks:**
+ - Raises an error if the revert action results in a conflict.
+
+---
 
 ###AddFile
 
+Adds unstaged/untracked file to tracking.
+
+**Params:**
+ - `string filePath` : File path of the file to be added.
+
+**Example:**
+
+    ' add any new files to tracking
+    Dim fileStat As Rubberduck.FileStatusEntry
+    For Each fileStat In git.Status
+        If fileStat.Status And Rubberduck.FileStatus.Added Then
+            git.AddFile fileStat.FilePath
+        End If
+    Next
+
 ###RemoveFile
 
+Removes file from staging area, but leaves the file in the working directory.
+
+**Params:**
+ - `string filePath`: Name of the file to be unstaged.
+
+**Example:**
+
+    Dim fileStat As Rubberduck.FileStatusEntry
+    For Each fileStat In git.Status
+        If fileStat.Status And Rubberduck.FileStatus.Untracked Then
+            git.RemoveFile fileStat.FilePath
+        End If
+    Next
+
+---
+
 ###Status
+
+Returns a collection of [`FileStatusEntries`][filestat] representing the current state of the current repository.
+
+**Example:**
+
+    Dim fileStat As Rubberduck.FileStatusEntry
+    For Each fileStat In git.Status
+        ' FileStatusEntry.Status is a bitwise enumeration, 
+        '     so we use bitwise `AND` to test for equality here.
+
+        If fileStat.Status And Rubberduck.FileStatus.Ignored Then
+            Debug.Print "Ignored File: " & fileStat.FilePath
+        End If
+    Next
+
+---
 
 #Repository
 
@@ -328,3 +400,4 @@ Assume a repository with two branches, `master` and `dev` where the current bran
 [provider]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#isourcecontrolprovider
 [repo]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#repository
 [factory]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#sourcecontrolclassfactory
+[filestat]:
