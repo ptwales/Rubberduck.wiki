@@ -496,6 +496,9 @@ File path or Url of the remote repository.
 
 [repo]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#repository
 [repo-members]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#members-1
+[repo-name]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#name
+[repo-locallocation]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#locallocation
+[repo-remotelocation]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#remotelocation
 
 [filestat]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#filestatusentry
 
