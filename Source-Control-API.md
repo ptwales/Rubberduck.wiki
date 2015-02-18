@@ -43,7 +43,7 @@
 
 The source control library not only gives you the ability to interact with Git repositories by cloning, branching, committing, pushing, etc., but also takes care of the ugly business of getting your code modules into and out of your VBA Project for you. The concept of this library is not to provide full source control functionality, but an easy way to expose your VBA Projects to basic source control functionality.
 
-*It is recommended that you not pass the Active VBProject to the SourceControlProvider.* It becomes a race condition of sorts where you're actively modifying the very code that is currently executing. 
+*It is recommended that you not pass the Active [VBProject][vbproject] to the [SourceControlProvider][provider].* It becomes a race condition of sorts where you're actively modifying the very code that is currently executing. 
 
 **The API is a beta at this point and still subject to change.**
 
@@ -75,8 +75,8 @@ The source control library not only gives you the ability to interact with Git r
     ' add any new files to tracking
     Dim fileStat As Rubberduck.FileStatusEntry
     For Each fileStat In git.Status
-        ' fileStat.Status is a bitwise enumeration, so we use bitwise AND to test for equality here
-        If fileStat.Status And Rubberduck.FileStatus.Added Then
+        ' fileStat.FileStatus is a bitwise enumeration, so we use bitwise AND to test for equality here
+        If fileStat.FileStatus And Rubberduck.FileStatus.Added Then
             git.AddFile fileStat.FilePath
         End If
     Next
@@ -105,7 +105,7 @@ A new GitProvider of type [`ISourceControlProvider`][provider].
  - `[Optional] string passWord`
 
 **Remarks:**
-If supplying a username and password, a [`Repository`][repo] object must also be supplied. Failure to do so results in an `ArgumentNullException`. If supplied a username without a password, the username is ignored.
+If supplying a username and password, a [`IRepository`][repo] object must also be supplied. Failure to do so results in an `ArgumentNullException`. If supplied a username without a password, the username is ignored.
 
 **Example:**
 
@@ -127,9 +127,9 @@ If supplying a username and password, a [`Repository`][repo] object must also be
 
 ###CreateRepository
 
-Returns:
+**Returns:**
 
-A new [`Repository`][repo] of type `IRepository`.
+A new [`IRepository`][repo].
 
 **Params:**
  - `string name`: Repository name. Should correspond to the `VBProject.Name`.
@@ -142,8 +142,6 @@ A new [`Repository`][repo] of type `IRepository`.
      - `"https://github.com/username/repository.git"`
      - `"C:\Path\to\remote\repository\"`
      - `"\\server\share\path\to\remote\repository\`"
-
-**Remarks:**
 
 **Example:**
 
@@ -159,7 +157,7 @@ The bread and butter. This exposes all of the functionality of implemented provi
 
 ###CurrentRepository
 
-The [`Repository`][repo] object representing the repository currently being worked with.
+The [`IRepository`][repo] object representing the repository currently being worked with.
 
 ---
 
@@ -203,7 +201,7 @@ Clones a remote repository to the local file system.
 
 **Remarks:**
 
-The `CurrentRepository` and `VBProject` have no affect on the results of this method. It is semantically equivalent to calling 
+The [`CurrentRepository`][provider-currentrepository] and [`VBProject`][vbproject] have no affect on the results of this method. It is semantically equivalent to calling 
 
     $ cd C:\path\to\new\repo
     $ git Clone https://github.com/username/repository.git
@@ -212,7 +210,7 @@ The `CurrentRepository` and `VBProject` have no affect on the results of this me
 
 ###Init
 
-Creates and returns a new repository in/from the given directory.
+Creates and returns a new [`IRepository`][repo] in/from the given directory.
 
 **Params:**
  - `string directory`: File path where the repository will be initialized.
@@ -222,7 +220,7 @@ Creates and returns a new repository in/from the given directory.
 
 ###InitVBAProject
 
-Creates a new repository and sets the `CurrentRepository` property from the [`VBProject`][vbproject] passed to the `ISourceControlProvider` upon creation.
+Creates a new [`IRepository`[repo] and sets the [`CurrentRepository`][provider-currentrepository] property from the [`VBProject`][vbproject] passed to the `ISourceControlProvider` upon creation.
 
 **Returns:**
 
@@ -232,7 +230,7 @@ Creates a new repository and sets the `CurrentRepository` property from the [`VB
  - `string directory`: File path where the repository will be initialized.
 
 **Remarks:**
- - Copies all of the code from the `VBProject` into the destination directory and then initializes a new non-bare repository.
+ - Copies all of the code from the [`VBProject`][vbproject] into the destination directory and then initializes a new non-bare repository.
 
 **Example:**
 
@@ -264,7 +262,7 @@ Creates a new repository and sets the `CurrentRepository` property from the [`VB
 
 ###Push
 
-Pushes local commits on the `CurrentBranch` to the equivalent branch of the tracking remote.
+Pushes local commits on the [`CurrentBranch`][provider-currentbranch] to the equivalent branch of the tracking remote.
 
 Equivalent to 
 
@@ -360,7 +358,7 @@ Undoes all uncommitted changes to the specified file and refreshes the IDE.
     ' undoes all changes made to modified files
     Dim fileStat As Rubberduck.FileStatusEntry
     For Each fileStat In git.Status
-        If fileStat.Status And Rubberduck.FileStatus.Modified Then
+        If fileStat.FileStatus And Rubberduck.FileStatus.Modified Then
             git.Undo fileStat.FilePath
         End If
     Next
@@ -388,7 +386,7 @@ Adds unstaged/untracked file to tracking.
     ' add any new files to tracking
     Dim fileStat As Rubberduck.FileStatusEntry
     For Each fileStat In git.Status
-        If fileStat.Status And Rubberduck.FileStatus.Added Then
+        If fileStat.FileStatus And Rubberduck.FileStatus.Added Then
             git.AddFile fileStat.FilePath
         End If
     Next
@@ -404,7 +402,7 @@ Removes file from staging area, but leaves the file in the working directory.
 
     Dim fileStat As Rubberduck.FileStatusEntry
     For Each fileStat In git.Status
-        If fileStat.Status And Rubberduck.FileStatus.Untracked Then
+        If fileStat.FileStatus And Rubberduck.FileStatus.Untracked Then
             git.RemoveFile fileStat.FilePath
         End If
     Next
@@ -419,10 +417,10 @@ Returns a collection of [`FileStatusEntries`][filestat] representing the current
 
     Dim fileStat As Rubberduck.FileStatusEntry
     For Each fileStat In git.Status
-        ' FileStatusEntry.Status is a bitwise enumeration, 
+        ' FileStatusEntry.FileStatus is a bitwise enumeration, 
         '     so we use bitwise `AND` to test for equality here.
 
-        If fileStat.Status And Rubberduck.FileStatus.Ignored Then
+        If fileStat.FileStatus And Rubberduck.FileStatus.Ignored Then
             Debug.Print "Ignored File: " & fileStat.FilePath
         End If
     Next
@@ -483,7 +481,7 @@ Enumeration of possible states for a file.
 **Remarks:**
  - `FileStatus` is a bitwise enumeration. This means you must must use [Bitwise `And`][bitwise-and] and [Bitwise `Or`][bitwise-or] when checking for equality because a single `FileStatus` can represent several file states.
 
-Example:
+**Example:**
 
     Dim fileStat As FileStatusEntry
     For Each fileStat In git.Status
@@ -498,8 +496,89 @@ Example:
         End If
     Next
 
+**Special Note:**
+
+This enumeration is from the [Lib2GitSharp][lib2gitsharp-filestatus] project and is being used under the [MIT License][lib2gitshaarp-mit].
+
 ##Values
 
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Value</th>
+    <tr>
+    <tr>
+        <td>Unaltered</td>
+        <td>The file hasn't been modified</td>
+        <td>0</td>
+    <tr>
+    <tr>
+        <td>Added</td>
+        <td>New file has been added.</td>
+        <td>1</td>
+    <tr>
+    <tr>
+        <td>Staged</td>
+        <td>New version of a file has been staged to the index.</td>
+        <td>2</td>
+    <tr>
+    <tr>
+        <td>Removed</td>
+        <td>The deletion of a file has been promoted from the working directory to the index.</td>
+        <td>4</td>
+    <tr>
+    <tr>
+        <td>RenamedInIndex</td>
+        <td>The renaming of a file has been promoted from the working directory to the index.</td>
+        <td>8</td>
+    <tr>
+    <tr>
+        <td>StagedTypeChange</td>
+        <td>A change in type for a file has been promoted from the working directory to the index.</td>
+        <td>16</td>
+    <tr>
+    <tr>
+        <td>Untracked</td>
+        <td>New file in the working directory is unknown to the index.</td>
+        <td>128</td>
+    <tr>
+    <tr>
+        <td>Modified</td>
+        <td>The file has been updated in the working directory.</td>
+        <td>256</td>
+    <tr>
+    <tr>
+        <td>Missing</td>
+        <td>The file has been deleted from the working directory.</td>
+        <td>512</td>
+    <tr>
+    <tr>
+        <td>TypeChanged</td>
+        <td>The file type has been changed in the working directory.</td>
+        <td>1024</td>
+    <tr>
+    <tr>
+        <td>RenamedInWorkDir</td>
+        <td>The file has been renamed in the working directory.</td>
+        <td>2048</td>
+    <tr>
+    <tr>
+        <td>Unreadable</td>
+        <td>The file is unreadable in the working directory.</td>
+        <td>4096</td>
+    <tr>
+    <tr>
+        <td>Ignored</td>
+        <td>The file is untracked, but it's name and/or path matches an exclude pattern in a `.gitignore` file.</td>
+        <td>16384</td>
+    <tr>
+    <tr>
+        <td>Nonexistent</td>
+        <td>The file doesn't exist.</td>
+        <td>2147483648</td>
+    <tr>
+</table>
 
 [overview]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#overview
 [example]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#example-usage
@@ -548,3 +627,6 @@ Example:
 [vbproject]:https://msdn.microsoft.com/en-us/library/office/gg264191.aspx
 [bitwise-and]:https://msdn.microsoft.com/en-us/library/office/gg251591.aspx
 [bitwise-or]:https://msdn.microsoft.com/en-us/library/office/gg264205.aspx
+
+[lib2gitsharp-filestatus]:https://github.com/libgit2/libgit2sharp/blob/9e05f8d2d02aa033683c81e27d098e94c1072a65/LibGit2Sharp/FileStatus.cs
+[lib2gitshaarp-mit]:https://github.com/libgit2/libgit2sharp/blob/9e05f8d2d02aa033683c81e27d098e94c1072a65/LICENSE.md
