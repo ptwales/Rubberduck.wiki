@@ -462,6 +462,43 @@ File path or Url of the remote repository.
 ---
 #FileStatusEntry
 
+Represents the status of a given file in a repository.
+
+##Members
+
+###FilePath
+
+Full file path of repository file. **Default Property**
+
+###FileStatus
+
+[FileStatus][filestatus] value representing the state of file.
+
+---
+
+#FileStatus
+
+Enumeration of possible states for a file.
+
+**Remarks:**
+ - `FileStatus` is a bitwise enumeration. This means you must must use [Bitwise `And`][bitwise-and] and [Bitwise `Or`][bitwise-or] when checking for equality because a single `FileStatus` can represent several file states.
+
+Example:
+
+    Dim fileStat As FileStatusEntry
+    For Each fileStat In git.Status
+        ' test if one of the states for the file is modified
+        If fileStat.FileStatus And Rubberduck.FileStatus.Modified Then
+            Debug.Print "File " & fileStat.FilePath & " was modified."
+        End If
+        
+        ' test for files that were NOT renamed
+        If fileStat.FileStatus Or Rubberduck.FileStatus.RenamedInWorkDir
+            Debug.Print "File " & fileStat.FilePath & " was not renamed."
+        End If
+    Next
+
+##Values
 
 
 [overview]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#overview
@@ -503,3 +540,5 @@ File path or Url of the remote repository.
 [filestat]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#filestatusentry
 
 [vbproject]:https://msdn.microsoft.com/en-us/library/office/gg264191.aspx
+[bitwise-and]:https://msdn.microsoft.com/en-us/library/office/gg251591.aspx
+[bitwise-or]:https://msdn.microsoft.com/en-us/library/office/gg264205.aspx
