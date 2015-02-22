@@ -15,6 +15,7 @@ Call to procedure `DoSomething` is using an obsolete language syntax:
     Call DoSomething(42)
 
 The `Call` keyword exists in modern-day VBA only for backward compatibility. New code shouldn't be using this keyword.
+
 ---
 
 ###QuickFixes
