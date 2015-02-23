@@ -1,5 +1,3 @@
-**Inspection:** `ImplicitByRefParameterInspection`
-
 **Description:** *Parameter is passed ByRef implicitly*
 
 **Type:** `CodeInspectionType.CodeQualityIssues`
