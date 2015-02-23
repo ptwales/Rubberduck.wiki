@@ -1,5 +1,3 @@
-**Inspection:** `ParameterNotUsedInspection`
-
 **Description:** *Parameter is not used*
 
 **Type:** `CodeInspectionType.CodeQualityIssues`
