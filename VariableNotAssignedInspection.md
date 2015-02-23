@@ -1,5 +1,3 @@
-**Inspection:** `VariableNotAssignedInspection`
-
 **Description:** *Variable is never assigned*
 
 **Type:** `CodeInspectionType.CodeQualityIssues`
