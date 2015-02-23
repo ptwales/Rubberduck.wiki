@@ -1,5 +1,3 @@
-**Inspection:** `OptionExplicitInspection`
-
 **Description:** *Option Explicit is not specified*
 
 **Type:** `CodeInspectionType.CodeQualityIssues`
