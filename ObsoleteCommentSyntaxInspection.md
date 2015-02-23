@@ -1,5 +1,3 @@
-**Inspection:** `ObsoleteCommentSyntaxInspection`
-
 **Description:** *Use of obsolete Rem comment syntax*
 
 **Type:** `CodeInspectionType.LanguageOpportunities`
