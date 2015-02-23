@@ -1,5 +1,3 @@
-**Inspection:** `ObsoleteTypeHintInspection`
-
 **Description:** *Use of obsolete type hints in identifier*
 
 **Type:** `CodeInspectionType.LanguageOpportunities`
