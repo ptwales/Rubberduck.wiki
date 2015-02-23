@@ -1,5 +1,3 @@
-**Inspection:** `NonReturningFunctionInspection`
-
 **Description:** *Function does not return anything*
 
 **Type:** `CodeInspectionType.CodeQualityIssues`
