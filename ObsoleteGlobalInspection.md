@@ -1,5 +1,3 @@
-**Inspection:** `ObsoleteGlobalInspection`
-
 **Description:** *Use of obsolete Global access modifier*
 
 **Type:** `CodeInspectionType.LanguageOpportunities`
