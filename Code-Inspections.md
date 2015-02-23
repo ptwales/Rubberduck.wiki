@@ -9,7 +9,6 @@ Quickfixes are not intended to be used blindly, and some of them *may* end up le
  - [ImplicitByRefParameterInspection](https://github.com/retailcoder/Rubberduck/wiki/ImplicitByRefParameterInspection)
  - [ImplicitVariantReturnTypeInspection](https://github.com/retailcoder/Rubberduck/wiki/ImplicitVariantReturnTypeInspection)
  - [ModuleOptionsNotSpecifiedFirstInspection](https://github.com/retailcoder/Rubberduck/wiki/ModuleOptionsNotSpecifiedFirstInspection)
-# Configuration
  - [MultipleDeclarationsInspection](https://github.com/retailcoder/Rubberduck/wiki/MultipleDeclarationsInspection)
  - [NonReturningFunctionInspection](https://github.com/retailcoder/Rubberduck/wiki/NonReturningFunctionInspection)
  - [ObsoleteCallStatementInspection](https://github.com/retailcoder/Rubberduck/wiki/ObsoleteCallStatementInspection)
