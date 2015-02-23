@@ -1,1 +1,1 @@
-<sub>[![Twitter](http://i.stack.imgur.com/8McaC.png) @rubberduckvba](https://twitter.com/rubberduckvba)</sub>
+[![Twitter](http://i.stack.imgur.com/8McaC.png) @rubberduckvba](https://twitter.com/rubberduckvba)
