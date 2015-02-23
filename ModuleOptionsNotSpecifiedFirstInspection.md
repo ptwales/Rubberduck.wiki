@@ -1,5 +1,3 @@
-**Inspection:** `ModuleOptionsNotSpecifiedFirstInspection`
-
 **Description:** *Module options should be specified first*
 
 **Type:** `CodeInspectionType.CodeQualityIssues`
