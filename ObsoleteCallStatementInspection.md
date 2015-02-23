@@ -1,5 +1,3 @@
-**Inspection:** `ObsoleteCallStatementInspection`
-
 **Description:** *Use of obsolete Call statement*
 
 **Type:** `CodeInspectionType.LanguageOpportunities`
