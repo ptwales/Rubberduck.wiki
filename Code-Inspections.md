@@ -2,77 +2,28 @@
 
 Rubberduck provide code analysis via the Code Inspections functionality. The code in all open VBA Projects is parsed and Rubberduck suggests improvements. Many of these can be automatically corrected by the add in by using the "Fix" button. 
 
-All Code Inspections' severity level can be configured to any of the following severity levels.
+Quickfixes are not intended to be used blindly, and some of them *may* end up leaving the code non-compilable (like removing the declaration for a variable that's referenced, but never assigned to). Inspection results should not be considered as an obligation to change anything about the code; they are meant to *inform the maintainer* about these issues.
 
- - Do Not Show
- - Hint
- - Suggestion
- - Warning
- - Error
+# Wiki
 
-# Implemented Inspections
-
-##  Code Quality Issues
-
-### Use Option Explicit
-
-It's a best practice in VBA to always declare `Option Explicit` at the beginning of every code module. 
-
-This Inspection has a default severity of `Warning`.
-
-### Variable Type is Implicitly Variant
-
-When a variable is not explicitly declared with a type, it is implicitly declared as a `Variant` type. Variants allow *anything* to be stored in them. It's best practice to explicitly declare all types. 
-
-This Inspection has a default severity of `Warning`.
-
-### Function Implicitly Returns a Variant
-
-When a Function's return type is not specified, it will return a `Variant` type. It's best practice to explicitly declare a return type.
-
-This Inspection has a default severity of `Suggestion`.
-
-### Parameter is Implicitly Passed By Reference
-
-If not specified, all arguments are passed `ByRef`. It's best practice to pass all arguments `ByVal` unless it's truly necessary to pass by reference. At the least, all parameters should have this option explicitly specified.  Rubberduck has quick fix options for both situations. 
-
-This Inspection has a default severity of `Warning`.
-
-## Maintainability/Readability Issues
-
-### Instruction Contains Multiple Declarations
-
-It's best practice to give each variable declaration its own line and `Dim` statement.
-
-This:
-
-    Dim foo As String, bar As Integer, baz As Long
-
-Can be written as:
-
-    Dim foo As String
-    Dim bar As Integer
-    Dim baz As Long
-
-This helps avoid making the mistake of not declaring a type for each variable. For example, in this code:
-
-    Dim foo, bar, baz As Long
-
-only `baz` is declared as `Long`. `foo` and `bar` are implicitly declared as `Variant`.
-
-This Inspection has a default severity of `Suggestion`.
-
-### Use of Obsolete `REM` Comment Syntax
-
-VBA supports the archaic and obsolete BASIC `REM` syntax for comments. `REM` should be replaced with a single quote (`'`). 
-
-This Inspection has a default severity of `Suggestion`.
-
-# Roadmap
-
-For a roadmap of Code Inspections to be implemented in the future, please see the [Open Issues with the Code Inspections label](https://github.com/retailcoder/Rubberduck/labels/code-inspections). If you think of something you'd like to see added to the list of Code Inspections, please [Submit your feature request as an issue](https://github.com/retailcoder/Rubberduck/issues/new).
-
+ - [ImplicitByRefParameterInspection](https://github.com/retailcoder/Rubberduck/wiki/ImplicitByRefParameterInspection)
+ - [ImplicitVariantReturnTypeInspection](https://github.com/retailcoder/Rubberduck/wiki/ImplicitVariantReturnTypeInspection)
+ - [ModuleOptionsNotSpecifiedFirstInspection](https://github.com/retailcoder/Rubberduck/wiki/ModuleOptionsNotSpecifiedFirstInspection)
 # Configuration
+ - [MultipleDeclarationsInspection](https://github.com/retailcoder/Rubberduck/wiki/MultipleDeclarationsInspection)
+ - [NonReturningFunctionInspection](https://github.com/retailcoder/Rubberduck/wiki/NonReturningFunctionInspection)
+ - [ObsoleteCallStatementInspection](https://github.com/retailcoder/Rubberduck/wiki/ObsoleteCallStatementInspection)
+ - [ObsoleteCommentSyntaxInspection](https://github.com/retailcoder/Rubberduck/wiki/ObsoleteCommentSyntaxInspection)
+ - [ObsoleteGlobalInspection](https://github.com/retailcoder/Rubberduck/wiki/ObsoleteGlobalInspection)
+ - [ObsoleteLetStatementInspection](https://github.com/retailcoder/Rubberduck/wiki/ObsoleteLetStatementInspection)
+ - [ObsoleteTypeHintInspection](https://github.com/retailcoder/Rubberduck/wiki/ObsoleteTypeHintInspection)
+ - [OptionBaseInspection](https://github.com/retailcoder/Rubberduck/wiki/OptionBaseInspection)
+ - [OptionExplicitInspection](https://github.com/retailcoder/Rubberduck/wiki/OptionExplicitInspection)
+ - [ParameterCanBeByValInspection](https://github.com/retailcoder/Rubberduck/wiki/ParameterCanBeByValInspection)
+ - [ParameterNotUsedInspection](https://github.com/retailcoder/Rubberduck/wiki/ParameterNotUsedInspection)
+ - [UnassignedVariableUsageInspection](https://github.com/retailcoder/Rubberduck/wiki/UnassignedVariableUsageInspection)
+ - [VariableNotDeclaredInspection](https://github.com/retailcoder/Rubberduck/wiki/VariableNotDeclaredInspection)
+ - [VariableTypeNotDeclaredInspection](https://github.com/retailcoder/Rubberduck/wiki/VariableTypeNotDeclaredInspection)
 
 Code Inspections are configurable and stored in the `Rubberduck.config` file that is installed along with the add-in to the `C:\Users\Username\AppData\Roaming\Rubberduck\` directory.
 
@@ -82,11 +33,11 @@ Severity levels can be set through the Settings Dialog by going to Rubberduck >>
 
 All Code Inspections' severity level can be configured to any of the following severity levels.
 
- - Do Not Show
- - Hint
- - Suggestion
- - Warning
- - Error
+ - **Do Not Show** issues will not show up in code inspection results.
+ - **Hint** issues indicate either that Rubberduck cannot address the issue automatically (in this version), or that a trivial programming error is about to be avoided.
+ - **Suggestion** issues are a friend's recommendation.
+ - **Warning** issues are a yellow flag. Address with care.
+ - **Error** issues can prevent your code from compiling, e.g. using an undeclared variable without `Option Explicit` specified would still.
 
 Advanced users may also directly modify the `rubberduck.config` file.
 
