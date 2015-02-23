@@ -1,5 +1,3 @@
-**Inspection:** `ImplicitVariantReturnTypeInspection`
-
 **Description:** *Function returns an implicit Variant*
 
 **Type:** `CodeInspectionType.CodeQualityIssues`
