@@ -1,5 +1,3 @@
-**Inspection:** `VariableNotDeclaredInspection`
-
 **Description:** *Variable is not declared*
 
 **Type:** `CodeInspectionType.CodeQualityIssues`
