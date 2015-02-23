@@ -1,5 +1,3 @@
-**Inspection:** `ObsoleteLetStatementInspection`
-
 **Description:** *Use of obsolete Let statement*
 
 **Type:** `CodeInspectionType.LanguageOpportunities`
