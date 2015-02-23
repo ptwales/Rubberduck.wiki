@@ -1,5 +1,3 @@
-**Inspection:** `ParameterCanBeByValInspection`
-
 **Description:** *Parameter can be passed by value*
 
 **Type:** `CodeInspectionType.CodeQualityIssues`
