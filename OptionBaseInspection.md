@@ -1,5 +1,3 @@
-**Inspection:** `OptionBaseInspection`
-
 **Description:** *Potentially confusing implicit array lower bound*
 
 **Type:** `CodeInspectionType.MaintainabilityAndReadabilityIssues`
