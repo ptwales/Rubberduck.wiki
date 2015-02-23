@@ -1,5 +1,3 @@
-**Inspection:** `MultipleDeclarationsInspection`
-
 **Description:** *Instruction contains multiple declarations*
 
 **Type:** `CodeInspectionType.MaintainabilityAndReadabilityIssues`
