@@ -1,4 +1,4 @@
-- [**Home**](https://github.com/retailcoder/Rubberduck/wiki#wiki-pages)
+- [**Home**](https://github.com/retailcoder/Rubberduck/wiki#toc)
 - [**Features**](https://github.com/retailcoder/Rubberduck/wiki/Features)
 - [**What's cooking?**](https://github.com/retailcoder/Rubberduck/wiki#whats-cooking)
 
