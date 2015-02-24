@@ -1,3 +1,5 @@
+###(disabled)
+
 **Description:** *Variable is not declared*
 
 **Type:** `CodeInspectionType.CodeQualityIssues`
