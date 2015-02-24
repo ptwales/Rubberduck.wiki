@@ -1,3 +1,5 @@
+###(disabled)
+
 **Description:** *Use of unassigned variable*
 
 **Type:** `CodeInspectionType.CodeQualityIssues`
