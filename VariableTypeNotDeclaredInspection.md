@@ -1,3 +1,5 @@
+###(disabled)
+
 **Inspection:** `VariableTypeNotDeclaredInspection`
 
 **Description:** *Variable type is implicitly Variant*
