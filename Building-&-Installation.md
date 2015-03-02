@@ -18,3 +18,11 @@ In order to be configurable, you will also need to create a `Rubberduck` directo
 
 [res]:https://github.com/retailcoder/Rubberduck/tree/master/RetailCoder.VBE/Resources
 [releases]:https://github.com/retailcoder/Rubberduck/releases
+
+---
+
+##System Requirements
+
+- Windows Vista, 7, or 8
+- .Net Framework 4.5
+- Microsoft Office
