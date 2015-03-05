@@ -7,6 +7,7 @@ Quickfixes are not intended to be used blindly, and some of them *may* end up le
 # Wiki
 
  - [ImplicitByRefParameterInspection](https://github.com/retailcoder/Rubberduck/wiki/ImplicitByRefParameterInspection)
+ - [ImplicitPublicMemberInspection](https://github.com/retailcoder/Rubberduck/wiki/ImplicitPublicMemberInspection)
  - [ImplicitVariantReturnTypeInspection](https://github.com/retailcoder/Rubberduck/wiki/ImplicitVariantReturnTypeInspection)
  - [ModuleOptionsNotSpecifiedFirstInspection](https://github.com/retailcoder/Rubberduck/wiki/ModuleOptionsNotSpecifiedFirstInspection)
  - [MultipleDeclarationsInspection](https://github.com/retailcoder/Rubberduck/wiki/MultipleDeclarationsInspection)
