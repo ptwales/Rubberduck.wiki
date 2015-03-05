@@ -1,4 +1,4 @@
-The Todo List will search your code looking for special comments and display them for you. Double-clicking on any item in the list will jump you to that line of code.
+The Todo Explorer will search your code looking for special comments and display them for you. Double-clicking on any item in the list will jump you to that line of code.
 
 Out of the box, Rubber duck looks for the following three comments:
 
