@@ -38,7 +38,7 @@ The *Test Explorer* dockable toolwindow lists all tests found in all opened VBPr
 
 ![Test Explorer dockable toolwindow](http://i.stack.imgur.com/gOMfO.png)
 
-###Code Inspections
+###[Code Inspections](https://github.com/retailcoder/Rubberduck/wiki/Code-Inspections)
 
 Find various code issues in your code - and fix them, with just a few clicks! 
 
