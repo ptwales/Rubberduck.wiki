@@ -8,8 +8,7 @@
  * [Unit Testing](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing)
     - [Quick Start](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing#quickstart)
     - [AssertClass](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing#the-assert-class)
-
- * [**Source Control API**](https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API)
+ * [Source Control API](https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API)
 
 - **Meta meta meta**
  * [Building & Installation](https://github.com/retailcoder/Rubberduck/wiki/Building-&-Installation)
