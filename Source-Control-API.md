@@ -21,6 +21,7 @@
       * [Merge][provider-merge]
       * [Checkout][provider-checkout]
       * [CreateBranch][provider-createbranch]
+      * [DeleteBranch][provider-deletebranch]
       * [Undo][provider-undo]
       * [Revert][provider-revert]
       * [AddFile][provider-addfile]
@@ -85,6 +86,11 @@ The source control library not only gives you the ability to interact with Git r
     
     ' Revert the last commit, throwing away the changes we just made.
     git.Revert
+
+    git.Checkout "master"
+
+    ' delete our test branch
+    git.DeleteBranch "NewBranchName"
 
 #SourceControlClassFactory
 
@@ -345,6 +351,27 @@ Assume a repository with two branches, `master` and `dev` where the current bran
     git.CreateBranch "test"
 
 ---
+
+###DeleteBranch
+
+Deletes the specified local branch.
+
+**Params:**
+ - `string branch`: Name of the branch to be deleted.
+
+**Remarks:**
+ 
+The API does not support deletion of remote branches.
+
+**Example:** 
+    
+    ' deletes all branches except master from local repository
+    dim branch as variant
+    For Each branch In git.Branches
+        If branch <> "master" Then
+            git.DeleteBranch branch
+        End If
+    Next
 
 ###Undo
 
@@ -609,6 +636,7 @@ This enumeration is from the [Lib2GitSharp][lib2gitsharp-filestatus] project and
 [provider-addfile]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#addfile
 [provider-removefile]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#removefile
 [provider-status]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#status
+[provider-deletebranch]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#deletebranch
 
 [repo]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#irepository
 [repo-members]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#members-1
