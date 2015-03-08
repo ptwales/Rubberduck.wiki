@@ -137,7 +137,7 @@ A new [`IRepository`][repo].
  - `string localDirectory`: Path to the location of the local repository.
    * `"C:\Path\to\repository\"`
 
- - `string remotePathOrUrl`
+ - `[Optional] string remotePathOrUrl`
    * Url or file path to the remote repository. 
      - `"https://github.com/username/repository.git"`
      - `"C:\Path\to\remote\repository\"`
