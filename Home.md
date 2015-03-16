@@ -17,16 +17,14 @@ Where is this going to take us? No idea. But it's a fun ride. [Fork us!](https:/
 #### Using Rubberduck
 
   - [[Building-&-Installation]]: How to set up your build, and how to install the latest Rubberduck.
-  - [Unit Testing](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing), or *understanding the Test Explorer inside out*.
-  - [Quick Start](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing#quickstart)
-  - [AssertClass wiki](https://github.com/retailcoder/Rubberduck/wiki/Unit-Testing#the-assert-class)
-  - [ToDo Explorer](https://github.com/retailcoder/Rubberduck/wiki/Todo-Explorer): browse your todo list.
-  - [Code Explorer](https://github.com/retailcoder/Rubberduck/wiki/Code-Explorer): a pimped-up *Project Explorer*.
-  - [Code Inspections Wiki](https://github.com/retailcoder/Rubberduck/wiki/Code-Inspections): describes how we intended these inspections to work.
+  - [[Unit-Testing]], or *understanding the Test Explorer inside out*.
+  - [[Todo-Explorer]]: browse your todo list.
+  - [[Code-Explorer]]: a pimped-up *Project Explorer*.
+  - [[Code-Inspections]]: describes how we intended these inspections to work.
 
 #### Meta
 
-- [**Tag Wiki**](https://github.com/retailcoder/Rubberduck/wiki/Tag-Wiki): Everything you ever wanted to know about the tags/labels we use in this repository.
+  - [[Tag-Wiki]]: Everything you ever wanted to know about the tags/labels we use in this repository.
 
 ---
 
