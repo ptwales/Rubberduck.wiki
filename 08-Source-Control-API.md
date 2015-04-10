@@ -125,7 +125,7 @@ If supplying a username and password, a [`IRepository`][repo] object must also b
 
     ' this will result in a runtime error
     Set git = factory.CreateGitProvider(wb.Project, userName:="username", passWord:="password)
-   
+
     ' this will work, but `userName` will be ignored
     Set git = factory.CreateGitProvider(wb.Project, repo, "username")
 
@@ -147,7 +147,7 @@ A new [`IRepository`][repo].
    * Url or file path to the remote repository. 
      - `"https://github.com/username/repository.git"`
      - `"C:\Path\to\remote\repository\"`
-     - `"\\server\share\path\to\remote\repository\`"
+     - `"\\server\share\path\to\remote\repository\"`
 
 **Example:**
 
@@ -201,7 +201,7 @@ Clones a remote repository to the local file system.
    * Url or file path to the remote repository. 
      - `"https://github.com/username/repository.git"`
      - `"C:\Path\to\remote\repository\"`
-     - `"\\server\share\path\to\remote\repository\`"
+     - `"\\server\share\path\to\remote\repository\"`
 
  - `string workingDirectory`: File path to the directory where the repo should be cloned to.
 
@@ -255,7 +255,7 @@ Creates a new [`IRepository`[repo] and sets the [`CurrentRepository`][provider-c
 
     Dim repo As IRepository
     Set repo = git.InitVBAProject("C:\path\to\new\repository\")
-   
+
     ' IntiVBAProject also initializes the SourceControlProvider's repository.
     Debug.Print repo.LocalLocation
     Debug.Print git.CurrentRepository.LocalLocation
@@ -364,7 +364,7 @@ Deletes the specified local branch.
 The API does not support deletion of remote branches.
 
 **Example:** 
-    
+
     ' deletes all branches except master from local repository
     dim branch as variant
     For Each branch In git.Branches
@@ -482,9 +482,10 @@ File path or Url of the remote repository.
 
 - `"https://github.com/username/repository.git"`
 - `"C:\Path\to\remote\repository\"`
-- `"\\server\share\path\to\remote\repository\`"
+- `"\\server\share\path\to\remote\repository\"`
 
 ---
+
 #FileStatusEntry
 
 Represents the status of a given file in a repository.
@@ -535,76 +536,76 @@ This enumeration is from the [Lib2GitSharp][lib2gitsharp-filestatus] project and
         <th>Description</th>
         <th>Value</th>
     <tr>
-    <tr>
+    </tr>
         <td>Unaltered</td>
         <td>The file hasn't been modified</td>
         <td>0</td>
     <tr>
-    <tr>
+    </tr>
         <td>Added</td>
         <td>New file has been added.</td>
         <td>1</td>
     <tr>
-    <tr>
+    </tr>
         <td>Staged</td>
         <td>New version of a file has been staged to the index.</td>
         <td>2</td>
     <tr>
-    <tr>
+    </tr>
         <td>Removed</td>
         <td>The deletion of a file has been promoted from the working directory to the index.</td>
         <td>4</td>
     <tr>
-    <tr>
+    </tr>
         <td>RenamedInIndex</td>
         <td>The renaming of a file has been promoted from the working directory to the index.</td>
         <td>8</td>
     <tr>
-    <tr>
+    </tr>
         <td>StagedTypeChange</td>
         <td>A change in type for a file has been promoted from the working directory to the index.</td>
         <td>16</td>
     <tr>
-    <tr>
+    </tr>
         <td>Untracked</td>
         <td>New file in the working directory is unknown to the index.</td>
         <td>128</td>
     <tr>
-    <tr>
+    </tr>
         <td>Modified</td>
         <td>The file has been updated in the working directory.</td>
         <td>256</td>
     <tr>
-    <tr>
+    </tr>
         <td>Missing</td>
         <td>The file has been deleted from the working directory.</td>
         <td>512</td>
     <tr>
-    <tr>
+    </tr>
         <td>TypeChanged</td>
         <td>The file type has been changed in the working directory.</td>
         <td>1024</td>
     <tr>
-    <tr>
+    </tr>
         <td>RenamedInWorkDir</td>
         <td>The file has been renamed in the working directory.</td>
         <td>2048</td>
     <tr>
-    <tr>
+    </tr>
         <td>Unreadable</td>
         <td>The file is unreadable in the working directory.</td>
         <td>4096</td>
     <tr>
-    <tr>
+    </tr>
         <td>Ignored</td>
         <td>The file is untracked, but it's name and/or path matches an exclude pattern in a `.gitignore` file.</td>
         <td>16384</td>
     <tr>
-    <tr>
+    </tr>
         <td>Nonexistent</td>
         <td>The file doesn't exist.</td>
         <td>2147483648</td>
-    <tr>
+    </tr>
 </table>
 
 [overview]:https://github.com/retailcoder/Rubberduck/wiki/Source-Control-API#overview
