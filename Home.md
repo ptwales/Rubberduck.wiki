@@ -16,11 +16,11 @@ Where is this going to take us? No idea. But it's a fun ride. [Fork us!](https:/
 
 #### Using Rubberduck
 
-- [Building & Installation](Building-&-Installation): How to set up your build, and how to install the latest Rubberduck.
-- [Unit Testing](Unit-Testing), or *understanding the Test Explorer inside out*.
-- [ToDo Explorer](Todo-Explorer): browse your todo list.
-- [Code Explorer](Code-Explorer): a pimped-up *Project Explorer*.
-- [Code Inspections Wiki](Code-Inspections): describes how we intended these inspections to work.
+- [Building & Installation](03-Building-&-Installation): How to set up your build, and how to install the latest Rubberduck.
+- [Unit Testing](04-Unit-Testing), or *understanding the Test Explorer inside out*.
+- [ToDo Explorer](05-Todo-Explorer): browse your todo list.
+- [Code Explorer](06-Code-Explorer): a pimped-up *Project Explorer*.
+- [Code Inspections Wiki](07-Code-Inspections): describes how we intended these inspections to work.
 
 #### Collaborate!
 
